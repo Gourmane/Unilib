@@ -1,0 +1,25 @@
+# Java : compilation locale
+*.class
+bin/
+out/
+build/
+dist/
+target/
+
+# Données locales (ne pas publier de données personnelles)
+data/
+*.ser
+*.dat
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.env
+.env.*
+
+# IDE / système
+.idea/
+*.iml
+nbproject/private/
+.DS_Store
+Thumbs.db
