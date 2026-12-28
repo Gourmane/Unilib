@@ -81,19 +81,86 @@ public class Livre {
     public void setActif(boolean actif) {
         this.actif = actif;
     }
+    // Méthode de lecture des booléens
+    private Boolean lireBoolean(Scanner sc, String message){
+        while (true) {
+            System.out.println(message + " (o/n) : ");
+            String reponse = sc.nextLine().trim().toLowerCase();
+            if(reponse.equals("o") || reponse.equals("oui")){
+                return true;
+            } else if(reponse.equals("n") || reponse.equals("non")){
+                return false;
 
-    public void saisir(Scanner scanner) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : saisir");
+            }
+            System.out.println("Réponse invalide. Veuillez saisir 'o' ou 'n'.");  
+        }   
+
+    }
+
+
+    public void saisir(Scanner sc) {
+        System.out.println("--- Saisie du Livre ---");
+        
+        System.out.println("Saisir l'ISBN du livre :");
+        isbn = sc.nextLine();    
+         
+        System.out.println("Saisir le titre du livre :");
+        titre = sc.nextLine();
+                
+        editeur = new Editeur();
+        System.out.println("\n--- Informations Editeur ---");
+        editeur.saisir(sc);
+
+        System.out.println("\n--- Informations Domaine ---");
+        domaine = new Domaine();
+        domaine.saisir(sc);
+
+        System.out.println("\n--- Informations Caractéristique ---");
+        caracteristique = new Caracteristique();
+        caracteristique.saisir(sc);
+
+        // Saisie de la disponibilité et de l'état
+        disponible = lireBoolean(sc, "Le livre est-il disponible ?");
+        actif = lireBoolean(sc, "Le livre est-il acif ?");
+        
     }
 
     public void afficher() {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : afficher");
+        System.out.println("\nDétails du livre ");
+        System.out.println("L ISBN de ce livre est : " + isbn);
+        System.out.println("Le titre de ce livre est : " + titre);
+
+        if(editeur != null){
+            System.out.println("L'editeur ce livre est : " + editeur.getNom());
+        }
+        if (domaine != null) {
+            System.out.println("Le domaine de ce livre est : " + domaine.getLibelle());
+        }
+        if(caracteristique != null){
+            System.out.println("La  caractéristique de ce livre est : " + caracteristique.getLibelle());
+        }
+        
+        //Affichage des etats du livre
+        System.out.println("Disponibilité : " + (disponible  ? "Livre disponible" : "Livre nom disponible"));
+        System.out.println("État : " + (actif  ? "Livre actif " : "Livre non  actif "));
+        System.out.println("-----------------------------------------------\n");
+        
     }
 
-    public void modifier(Scanner scanner) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : modifier");
+    public void modifier(Scanner sc) {
+        System.out.println("--- Modification du Livre ---");
+        System.out.println("(Laissez le champ vide pour conserver la valeur actuelle)");
+
+        System.out.print("Le titre actuel : " + titre + ". Saisir le nouveau titre : ");
+        String nouveauTitre = sc.nextLine().trim();
+        if(!nouveauTitre.isEmpty()){
+            titre = nouveauTitre;
+        }
+
+        System.out.println("Disponibilité : " + (disponible  ? "Livre disponible" : "Livre nom disponible"));
+        System.out.println("État : " + (actif  ? "Livre actif " : "Livre non  actif "));
+
+        System.out.println("--- Modifications enrégistrées avec succès ---");
+        
     }
 }

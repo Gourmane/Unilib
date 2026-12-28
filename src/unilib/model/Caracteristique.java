@@ -42,18 +42,44 @@ public class Caracteristique {
         this.description = description;
     }
 
-    public void saisir(Scanner scanner) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : saisir");
+    public void saisir(Scanner sc) {
+        System.out.println("Saisir le code :");
+        code = sc.nextLine().trim();
+        while (code.isEmpty()) {
+            System.out.print("Le code ne peut pas être vide. Veuillez le ressaisir : ");
+            code = sc.nextLine().trim();
+        }
+
+        System.out.println("Saisir le libelle de la caractéristique :");
+        libelle = sc.nextLine().trim();
+        System.out.println("Saisir la description de la caractéristique :");
+        description = sc.nextLine().trim();
+       
     }
 
     public void afficher() {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : afficher");
+        System.out.print("\nDétails de la caractéristique");
+        System.out.print("Le code de la caractéristique est :" + code);
+        System.out.print("Le libelle de la caractéristique est :" + libelle);
+        System.out.print("La description de la caractéristique est :" + description);
+        
     }
 
-    public void modifier(Scanner scanner) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : modifier");
+    public void modifier(Scanner sc) {
+        System.out.println("--- Modification de la Caractéristique ---");
+        System.out.println("(Laissez le champ vide pour conserver la valeur actuelle)");
+
+        System.out.print("Le libelle actuel est " + libelle + ". Saisir le nouveau libelle : ");
+        String nouveauLibelle = sc.nextLine().trim();
+        if(!nouveauLibelle.isEmpty()){
+            libelle = nouveauLibelle;
+        }
+        
+        System.out.print("La description actuelle est " + description + ". Saisir la nouvelle description : ");
+        String nouvelleDescription = sc.nextLine().trim();
+        if(!nouvelleDescription.isEmpty()){
+            libelle = nouvelleDescription;
+        }
+        System.out.println("--- Modifications enrégistrées avec succès ---");
     }
 }

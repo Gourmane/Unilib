@@ -1,71 +1,88 @@
 package unilib.gestion;
 
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 import unilib.Archivage;
 import unilib.model.*;
 
-/** Responsable : Nahoua. Règles métier et opérations sur les collections. */
 public class GestionCatalogue {
+    // Scanner sc = new Scanner (System.in);
     private final Archivage archivage;
 
     public GestionCatalogue(Archivage archivage) {
-        this.archivage = Objects.requireNonNull(archivage);
+        this.archivage = Objects.requireNonNull(archivage, "L'archivage ne peut pas être null");
     }
 
-    public void ajouterLivre(Livre livre, List<Auteur> auteurs) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : ajouterLivre");
+    public void ajouterLivre(Scanner sc) {
+        // On crée un livre et on utilise sa méthode saisir()
+        Livre livre = new Livre();
+        livre.saisir(sc);
+
+        // On vérifie qu'il n'existe pas déjà
+        if (rechercherLivre(livre.getIsbn()) != null) {
+            System.out.println("Ce livre existe déjà dans le catalogue !");
+            return;
+        }
+
+        // On le sauvegarde via Archivage
+        archivage.ajouter(livre);
+        System.out.println("Livre ajouté avec succès !");
     }
 
-    public void modifierLivre(String isbn, Livre livre) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : modifierLivre");
+    public void modifierLivre() {
+        Livre.modifier();
+
     }
 
-    public void supprimerLivre(String isbn) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : supprimerLivre");
+    public void supprimerLivre(Scanner sc, String isbn) {
+        System.out.println("Entrez l'ISBN du livre à supprimer :");
+        String aSupprimer = sc.nextLine().trim();
+        boolean trouveSuppr = false;
+
+        for (int i = 0; i < livre.size(); i++) {
+            if (livre.get(i).getCode() == codeSuppr) {
+                livre.remove(i);
+                System.out.println("Produit supprimé !");
+                trouveSuppr = true;
+                break;
+            }
+        }
+        if (!trouveSuppr) {
+            System.out.println("Aucun produit trouvé avec le code " + aSupprimer + ".");
+        }
+    }
+
     }
 
     public Livre rechercherLivre(String isbn) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : rechercherLivre");
+
     }
 
     public List<Livre> listerLivres() {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : listerLivres");
+
     }
 
     public List<Livre> listerLivresDisponibles() {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : listerLivresDisponibles");
+
     }
 
     public List<Livre> filtrerLivres(String critere) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : filtrerLivres");
+
     }
 
     public void ajouterDomaine(Domaine d) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : ajouterDomaine");
+
     }
 
     public void modifierDomaine(String code, Domaine d) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : modifierDomaine");
+
     }
 
     public void supprimerDomaine(String code) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : supprimerDomaine");
+
     }
 
     public Domaine rechercherDomaine(String code) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : rechercherDomaine");
+
     }
 
     public List<Domaine> listerDomaines() {
