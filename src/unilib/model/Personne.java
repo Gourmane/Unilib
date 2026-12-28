@@ -1,4 +1,14 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
 package unilib.model;
+
+/**
+ *
+ * @author Ouatt
+ */
 
 import java.util.Scanner;
 
@@ -42,17 +52,56 @@ public abstract class Personne {
     }
 
     public void saisir(Scanner scanner) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : saisir");
+        boolean t = false;
+        while(t!=true){
+            try{
+        System.out.println("Saisir le nom: ");
+        nom = scanner.nextLine();
+        t = true;        
+            }
+            catch(Exception E2){
+                System.out.println("Error 404");
+                scanner.nextLine();
+                t = false;
+            }
+        }
+        t = false;
+        while(t != true){
+            try{
+        System.out.println("Saisir le prenom: ");
+        prenom = scanner.nextLine();
+        t = true;
+            }
+            catch(Exception E3){
+                System.out.println("Error 404");
+                scanner.nextLine();
+                t = false;
+            }
+        
+    }
+        t = false;
+        while(t != true){
+            try{
+        System.out.println("Saisir l'email: ");
+        email = scanner.nextLine();
+        t = true;
+            }
+            catch(Exception E3){
+                System.out.println("Error 404");
+                scanner.nextLine();
+                t = false;
+            }
+        
+    }
     }
 
     public void afficher() {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : afficher");
+        System.out.println("M. "+nom+ prenom+" posedant pour email "+email);
     }
 
-    public void modifier(Scanner scanner) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : modifier");
+    public void modifier(Scanner scanner, String nouveauNom, String nouveauPrenom, String nouveauEmail) {
+        setNom(nouveauNom);
+        setPrenom(nouveauPrenom);
+        setEmail(nouveauEmail);
     }
 }
