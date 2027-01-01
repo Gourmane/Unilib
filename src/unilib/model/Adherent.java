@@ -21,7 +21,7 @@ public abstract class Adherent extends Personne {
     DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     String saisie;
     private boolean actif = true;
-    boolean t = false;
+   
 
     protected Adherent() {
     }
@@ -62,18 +62,15 @@ public abstract class Adherent extends Personne {
     public void saisir(Scanner scanner) {
      super.saisir(scanner);
      
-        while(t != true){
+       
             System.out.print("Entrez une date (jj/mm/aaaa): ");
-             saisie = scanner.nextLine();
-            try{
+             saisie = scanner.nextLine().trim();
+            
          dateInscription = LocalDate.parse(saisie, format);
          System.out.println("Date enregistrée : " + dateInscription);        
-        t = true;
-            } catch (DateTimeParseException e) {
-                System.out.println("Format invalide. Veuillez réessayer (ex: 25/12/2026).");
-            }
         
-    }
+        
+    
    }
 
     @Override
@@ -86,19 +83,15 @@ public abstract class Adherent extends Personne {
     public void modifier(Scanner sc) {
         super.modifier(sc);
         System.out.print("La date d'inscription actuel est : " + dateInscription  + ". Saisir la nouvelle date : ");
-        while(t != true){
+        
             System.out.print("Entrez une date (jj/mm/aaaa): ");
-             saisie = sc.nextLine();
-            try{
-               LocalDate nouvelleDate = LocalDate.parse(saisie, format);
-               System.out.println("Date enregistrée : " + dateInscription);        
-        t = true;
-            } catch (DateTimeParseException e) {
-                System.out.println("Format invalide. Veuillez réessayer (ex: 25/12/2026).");
-            }
-        
-    }
-        
+             String NouveauSaisie = sc.nextLine().trim();
+            
+               if (!NouveauSaisie.isEmpty()) {
+           dateInscription = LocalDate.parse(NouveauSaisie, format);
+               System.out.println("Date enregistrée : " + dateInscription);
+        }      
+                      
     }
 }
  
