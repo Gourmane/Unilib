@@ -1,4 +1,13 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
 package unilib.model;
+/**
+ *
+ * @author Ouatt
+ */
 
 import java.time.LocalDate;
 import java.util.Scanner;
@@ -7,6 +16,7 @@ import java.util.Scanner;
 public class Professeur extends Adherent {
     private String matricule;
     private String matiere;
+    
 
     public Professeur() {
     }
@@ -36,19 +46,43 @@ public class Professeur extends Adherent {
 
     @Override
     public void saisir(Scanner scanner) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : saisir");
+        super.saisir(scanner);
+        
+        System.out.println("Saisir le matricule: ");
+        matricule = scanner.nextLine().trim();
+        while(matricule.isEmpty()){
+            System.out.println("Vous avez oublie de saisir une valeur");
+            matricule = scanner.nextLine().trim();
+        }      
+           
+       
+        System.out.println("Saisir la matiere: ");
+        matiere = scanner.nextLine().trim();
+        while(matiere.isEmpty()){
+            System.out.println("Vous avez oublie de saisir une valeur");
+            matiere = scanner.nextLine().trim();
+        }
     }
 
     @Override
     public void afficher() {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : afficher");
+        super.afficher();
+        System.out.println(" .Professeur en "+ matiere +" possedant "+ matricule);
     }
 
     @Override
-    public void modifier(Scanner scanner) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : modifier");
+    public void modifier(Scanner sc) {
+        super.modifier(sc);
+         System.out.print("La matiere actuel est : " + matiere  + ". Saisir la nouvelle matiere : ");
+        String nouvelleMatiere = sc.nextLine().trim();
+        if (!nouvelleMatiere.isEmpty()) {
+            matiere = nouvelleMatiere;
+        }
+        System.out.print("Le matricule actuel est : " + matricule  + ". Saisir le nouveau matricule  : ");
+        String nouveauMatricule = sc.nextLine().trim();
+        if (!nouveauMatricule.isEmpty()) {
+            matricule = nouveauMatricule;
+        }
     }
-}
+  }
+

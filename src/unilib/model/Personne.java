@@ -1,4 +1,14 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
 package unilib.model;
+
+/**
+ *
+ * @author Ouatt
+ */
 
 import java.util.Scanner;
 
@@ -7,6 +17,7 @@ public abstract class Personne {
     protected String nom;
     protected String prenom;
     protected String email;
+    
 
     protected Personne() {
     }
@@ -42,17 +53,59 @@ public abstract class Personne {
     }
 
     public void saisir(Scanner scanner) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : saisir");
+        
+           
+        System.out.println("Saisir le nom: ");
+        nom = scanner.nextLine().trim();
+        while(nom.isEmpty()){
+            System.out.println("Vous avez oublie de saisir une valeur");
+            nom = scanner.nextLine().trim();
+        }
+        
+        
+        
+        System.out.println("Saisir le prenom: ");
+        prenom = scanner.nextLine().trim();
+       while(prenom.isEmpty()){
+            System.out.println("Vous avez oublie de saisir une valeur");
+            prenom = scanner.nextLine().trim();
+        }
+        
+   
+        System.out.println("Saisir l'email: ");
+        email = scanner.nextLine().trim();
+       while(email.isEmpty()){
+            System.out.println("Vous avez oublie de saisir une valeur");
+            email = scanner.nextLine().trim();
+        }
     }
 
     public void afficher() {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : afficher");
+        System.out.println("M. "+ nom + prenom +" posedant pour email "+ email);
     }
 
-    public void modifier(Scanner scanner) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : modifier");
+    public void modifier(Scanner sc) {
+        System.out.println("--- Modification des informations personnelles ---");
+        System.out.println("(Laissez le champ vide pour conserver la valeur actuelle)");
+        
+        System.out.print("Le nom actuel : " + nom + ". Saisir le nouveau nom:  ");
+        String nouveauNom = sc.nextLine().trim();
+        if (!nouveauNom.isEmpty()) {
+            nom = nouveauNom; // On n'écrase que si ce n'est pas vide
+        }
+
+        System.out.print("Le prénom actuel est : " + prenom + ". Saisir le nouveau prénom : ");
+        String nouveauPrenom = sc.nextLine().trim();
+        if (!nouveauPrenom.isEmpty()) {
+            prenom = nouveauPrenom;
+        }
+
+        System.out.print("L'email actuel est : " + email + ". Saisir le nouveau email : ");
+        String nouveauEmail = sc.nextLine().trim();
+        if (!nouveauEmail.isEmpty()) {
+            email = nouveauEmail;
+        }
+        System.out.println("--- Modifications enregistrées avec succès. ---");
     }
+    
 }
