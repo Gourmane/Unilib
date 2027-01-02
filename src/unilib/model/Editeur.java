@@ -2,7 +2,6 @@ package unilib.model;
 
 import java.util.Scanner;
 
-/** Module : Nahoua. Les règles globales sont dans les classes de gestion. */
 public class Editeur {
     private String code;
     private String nom;
@@ -42,18 +41,44 @@ public class Editeur {
         this.adresse = adresse;
     }
 
-    public void saisir(Scanner scanner) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : saisir");
+    public void saisir(Scanner sc) {
+    
+        System.out.println("Saisir le code :");
+        code = sc.nextLine().trim();
+        while (code.isEmpty()) {
+            System.out.print("Le code ne peut pas être vide. Veuillez le ressaisir : ");
+            code = sc.nextLine().trim();
+        }
+
+        System.out.println("Saisir le nom :");
+        nom = sc.nextLine().trim();
+        System.out.println("Saisir l'adresse :");
+        adresse = sc.nextLine().trim();
+          
     }
 
     public void afficher() {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : afficher");
+        System.out.println("Le code  de cet editeur est :" + code);
+        System.out.println("Le nom  de cet editeur est :" + nom);
+        System.out.println("L'adresse  de cet editeur est :" + adresse);
     }
 
-    public void modifier(Scanner scanner) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : modifier");
+    public void modifier(Scanner sc) {
+        System.out.println("--- Modification de l'Editeur ---");
+        System.out.println("(Laissez le champ vide pour conserver la valeur actuelle)");
+
+        System.out.println("Le nom actuel est " + nom + ". Saissir le nouveau nom :");
+        String nouveauNom = sc.nextLine().trim();
+        if(!nouveauNom.isEmpty()){
+            nom = nouveauNom; 
+        }
+
+        System.out.println("L'adresse actuelle est " + adresse + ". Saissir la nouvelle adresse :");
+        String nouvelAdresse = sc.nextLine().trim();
+        if(!nouvelAdresse.isEmpty()){
+            adresse = nouvelAdresse; 
+        }
+        System.out.println("--- Modifications enrégistrées avec succès ---");
+
     }
 }

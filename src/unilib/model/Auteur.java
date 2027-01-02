@@ -2,7 +2,6 @@ package unilib.model;
 
 import java.util.Scanner;
 
-/** Module : Nahoua. Les règles globales sont dans les classes de gestion. */
 public class Auteur extends Personne {
     private String code;
 
@@ -20,24 +19,28 @@ public class Auteur extends Personne {
 
     // Identifiant : ne pas le modifier une fois l’objet enregistré.
     public void setCode(String code) {
-        this.code = code;
+        this.code = code; 
     }
 
     @Override
-    public void saisir(Scanner scanner) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : saisir");
+    public void saisir(Scanner sc) {
+        super.saisir(sc);
+        System.out.println("Saisir le code :");
+        code = sc.nextLine().trim();
+        while (code.isEmpty()) {
+            System.out.print("Le code ne peut pas être vide. Veuillez le ressaisir : ");
+            code = sc.nextLine().trim();
+        }
     }
 
     @Override
     public void afficher() {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : afficher");
+        super.afficher();
+        System.out.println("Le code de cet auteur est " + code);
     }
 
     @Override
-    public void modifier(Scanner scanner) {
-        // TODO : implémenter cette méthode et la tester.
-        throw new UnsupportedOperationException("À implémenter : modifier");
+    public void modifier(Scanner sc) {
+        super.modifier(sc);
     }
 }
