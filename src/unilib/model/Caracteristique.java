@@ -78,7 +78,7 @@ public class Caracteristique {
         System.out.print("La description actuelle est " + description + ". Saisir la nouvelle description : ");
         String nouvelleDescription = sc.nextLine().trim();
         if(!nouvelleDescription.isEmpty()){
-            libelle = nouvelleDescription;
+            description = nouvelleDescription;
         }
         System.out.println("--- Modifications enrégistrées avec succès ---");
     }

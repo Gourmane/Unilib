@@ -11,6 +11,7 @@ public class Livre {
     private Caracteristique caracteristique;
     private boolean disponible = true;
     private boolean actif = true;
+    private boolean dejaEmprunte = false;
 
     public Livre() {
     }
@@ -80,6 +81,21 @@ public class Livre {
 
     public void setActif(boolean actif) {
         this.actif = actif;
+    }
+
+      public boolean estDejaEmprunte() {
+        return dejaEmprunte;
+    }
+
+    //  méthode qui sera appelée quand quelqu'un emprunte le livre
+    public void marquerCommeEmprunte() {
+        dejaEmprunte = true;
+        disponible = false;
+    }
+
+    // Quand on le rend, il redevient disponible, mais dejaEmprunte reste true à jamais
+    public void marquerCommeRendu() {
+        disponible = true;
     }
     // Méthode de lecture des booléens
     private Boolean lireBoolean(Scanner sc, String message){

@@ -17,6 +17,7 @@ public abstract class Personne {
     protected String nom;
     protected String prenom;
     protected String email;
+    
 
     protected Personne() {
     }
@@ -52,51 +53,35 @@ public abstract class Personne {
     }
 
     public void saisir(Scanner scanner) {
-        boolean t = false;
-        while(t!=true){
-            try{
-                System.out.println("Saisir le nom: ");
-                nom = scanner.nextLine();
-                t = true;        
-                }
-                catch(Exception E2){
-                    System.out.println("Error 404");
-                    scanner.nextLine();
-                    t = false;
-                }
-            }
-        t = false;
-        while(t != true){
-            try{
-                System.out.println("Saisir le prenom: ");
-                prenom = scanner.nextLine();
-                t = true;
-                }
-                catch(Exception E3){
-                    System.out.println("Error 404");
-                    scanner.nextLine();
-                    t = false;
-                }
         
-    }
-        t = false;
-        while(t != true){
-            try{
-            System.out.println("Saisir l'email: ");
-            email = scanner.nextLine();
-            t = true;
-                }
-                catch(Exception E3){
-                    System.out.println("Error 404");
-                    scanner.nextLine();
-                    t = false;
-                }
+           
+        System.out.println("Saisir le nom: ");
+        nom = scanner.nextLine().trim();
+        while(nom.isEmpty()){
+            System.out.println("Vous avez oublie de saisir une valeur");
+            nom = scanner.nextLine().trim();
+        }
         
-    }
+        
+        
+        System.out.println("Saisir le prenom: ");
+        prenom = scanner.nextLine().trim();
+       while(prenom.isEmpty()){
+            System.out.println("Vous avez oublie de saisir une valeur");
+            prenom = scanner.nextLine().trim();
+        }
+        
+   
+        System.out.println("Saisir l'email: ");
+        email = scanner.nextLine().trim();
+       while(email.isEmpty()){
+            System.out.println("Vous avez oublie de saisir une valeur");
+            email = scanner.nextLine().trim();
+        }
     }
 
     public void afficher() {
-        System.out.println("M. " + nom +prenom+" posedant pour email "+email);
+        System.out.println("M. "+ nom + prenom +" posedant pour email "+ email);
     }
 
     public void modifier(Scanner sc) {
